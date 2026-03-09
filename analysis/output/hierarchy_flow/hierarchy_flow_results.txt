@@ -1,0 +1,33 @@
+=================================================================
+GRAVITATIONAL HIERARCHY FLOW ANALYSIS
+=================================================================
+
+Published bulk-flow measurements:
+Structure                            Scale (Mpc)   V (km/s)      ±
+-----------------------------------------------------------------
+Sun → Galactic centre                        0.0        220     10  [Reid+ 2014]
+Milky Way → Local Group                      1.0        110     20  [van der Marel+ 2012]
+Local Group → Virgo                         16.5        200     50  [Tonry+ 2000]
+Virgo → Great Attractor                     65.0        631     25  [Lynden-Bell+ 1988]
+Great Attractor → Shapley                  140.0        450    100  [Raychaudhury 1989]
+Laniakea bulk flow                         250.0        630     50  [Tully+ 2014]
+Dark flow (800 Mpc)                        800.0        800    200  [Kashlinsky+ 2010]
+
+Log-linear fit: v = 66.8 × log10(scale/Mpc) + 329.4
+Pearson r = 0.763,  p = 0.0462
+
+Extrapolated velocities:
+  ~2 Gpc                    (  2000 Mpc) →      550 km/s
+  Horizon/2                 (  4700 Mpc) →      575 km/s
+  Observable horizon        ( 14000 Mpc) →      606 km/s
+  Beyond horizon            ( 30000 Mpc) →      628 km/s
+
+KEY FINDING:
+  Bulk-flow velocity does NOT decrease with scale.
+  The gravitational hierarchy does not terminate within
+  the observable universe — consistent with an external
+  gravitational fabric pulling from beyond the horizon.
+
+  Correlation strength: r = 0.763 (p = 0.0462)
+  → Statistically significant positive correlation
+=================================================================

@@ -1,0 +1,56 @@
+======================================================================
+DIMENSIONAL PRESSURE-RELEASE COSMOLOGY
+Dark Energy w(z) Model Comparison Results
+======================================================================
+
+Cosmological parameters: Omega_m = 0.315, H0 = 70.0 km/s/Mpc
+Data: Pantheon+ representative binned (20 bins)
+
+
+--- LCDM ---
+  chi2 = 21.3350
+  Parameters (0): {}
+  chi2/dof = 1.0668
+  AIC = 21.3350
+  dAIC = 0.0000
+
+--- CPL ---
+  chi2 = 18.7488
+  Parameters (2): {'w0': np.float64(-0.7186057245844368), 'wa': np.float64(-1.6906474441385702)}
+  chi2/dof = 1.0416
+  AIC = 22.7488
+  dAIC = 1.4138
+
+--- Dim Pressure ---
+  chi2 = 21.1009
+  Parameters (3): {'A': np.float64(0.03722776310440546), 'z_cross': np.float64(3.0), 'z_c': np.float64(5.0)}
+  chi2/dof = 1.2412
+  AIC = 27.1009
+  dAIC = 5.7659
+
+--- Ext Suction ---
+  chi2 = 21.0502
+  Parameters (2): {'w0_ext': np.float64(0.037737443311280046), 'z_s': np.float64(5.0)}
+  chi2/dof = 1.1695
+  AIC = 25.0502
+  dAIC = 3.7152
+
+--- Unified ---
+  chi2 = 21.0502
+  Parameters (6): {'A': np.float64(0.042601177804851724), 'z_cross': np.float64(1.8847092984128262), 'z_c': np.float64(4.656641525961129), 'w0_ext': np.float64(0.037803825219629945), 'z_s': np.float64(4.997798058747618), 'f_ext': np.float64(1.0)}
+  chi2/dof = 1.5036
+  AIC = 33.0502
+  dAIC = 11.7152
+
+
+======================================================================
+INTERPRETATION
+======================================================================
+
+dAIC < 2:   Comparable (no preference)
+dAIC 2-6:   Moderate evidence against higher-dAIC model
+dAIC > 10:  Strong evidence against higher-dAIC model
+
+Note: Uses representative binned data.
+For publication, use full Pantheon+ covariance matrix
+from github.com/PantheonPlusSH0ES/DataRelease

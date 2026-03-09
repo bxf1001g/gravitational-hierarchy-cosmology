@@ -1,0 +1,37 @@
+============================================================
+CMB ANOMALY AXIS ALIGNMENT ANALYSIS
+Dimensional Pressure-Release Cosmology
+============================================================
+
+ANOMALY DIRECTIONS (Galactic l, b):
+  Axis of Evil              l= 240.0  b=  60.0  [de Oliveira-Costa+ 2004]
+  Hemispherical Asymmetry   l= 221.0  b= -20.0  [Eriksen+ 2004]
+  Cold Spot                 l= 209.0  b= -57.0  [Cruz+ 2005]
+  Dark Flow                 l= 282.0  b=   6.0  [Kashlinsky+ 2008]
+  CMB Dipole                l= 264.0  b=  48.0  [Planck 2018]
+  DESI BAO Anomaly          l= 250.0  b=  35.0  [DESI 2024 (approx)]
+
+PAIRWISE SEPARATIONS:
+  Axis of Evil -- Hemispherical Asymmetry: 81.5 deg
+  Axis of Evil -- Cold Spot: 60.5 deg
+  Axis of Evil -- Dark Flow: 62.6 deg
+  Axis of Evil -- CMB Dipole: 18.3 deg
+  Axis of Evil -- DESI BAO Anomaly: 25.8 deg
+  Hemispherical Asymmetry -- Cold Spot: 38.1 deg
+  Hemispherical Asymmetry -- Dark Flow: 65.3 deg
+  Hemispherical Asymmetry -- CMB Dipole: 78.1 deg
+  Hemispherical Asymmetry -- DESI BAO Anomaly: 61.5 deg
+  Cold Spot -- Dark Flow: 85.9 deg
+  Cold Spot -- CMB Dipole: 65.5 deg
+  Cold Spot -- DESI BAO Anomaly: 81.7 deg
+  Dark Flow -- CMB Dipole: 44.7 deg
+  Dark Flow -- DESI BAO Anomaly: 41.3 deg
+  CMB Dipole -- DESI BAO Anomaly: 16.6 deg
+
+STATISTICS:
+  Mean separation:     55.2 deg
+  Isotropic expected:  57.3 +/- 5.6 deg
+  Deviation:           0.4 sigma
+  P-value (mean):      0.3036
+  P-value (min sep):   0.4860
+  Verdict:             NO significant clustering

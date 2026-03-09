@@ -1,0 +1,187 @@
+===========================================================================
+V3: SELF-BOUNDARY BLACK HOLE SHELL THEORY
+    Bhanu Chandar — Gravitational Hierarchy Cosmology (Refined)
+===========================================================================
+
+CORE HYPOTHESIS (Bhanu Chandar, March 2026):
+  "The universe created its own gravitational boundary.
+   The outermost matter aged first, collapsed to black holes first,
+   merged into massive structures forming a shell around the universe.
+   This self-created shell IS what we misidentify as dark matter
+   and dark energy. The universe is a closed self-sustaining system
+   that expands, creates its own contraction mechanism, collapses,
+   and bounces — requiring no external mystery forces."
+
+FORMAL MAPPING TO ESTABLISHED PHYSICS:
+  1. Primordial Black Holes (PBHs) as dark matter
+     (Carr & Hawking 1974; Bird+ 2016; Clesse & García-Bellido 2017)
+  2. Inhomogeneous cosmology / LTB void models
+     (Célérier 2000; García-Bellido & Haugbølle 2008)
+  The combination: edge-concentrated PBH distribution creates a radial
+  density gradient that mimics dark energy through LTB geometry.
+
+===========================================================================
+CALCULATION 1: REQUIRED SHELL MASS
+===========================================================================
+  Observable universe radius:        46.5 Gly (14256 Mpc)
+  Observable matter mass:             4.82e+23 M_sun
+  Dark energy equivalent mass:        1.07e+24 M_sun
+  Required shell mass:                1.07e+24 M_sun
+
+  To build this shell you would need:
+    1.07e+15 ultramassive BHs (10^9 M_sun each)
+    1.62e+13 TON 618-class BHs (6.6×10^10 M_sun)
+
+  VERDICT: The required mass is ~2x the observable matter mass.
+  This is within the range of dark matter estimates (~5x matter).
+  Physically plausible IF most early matter collapsed to BHs.
+
+===========================================================================
+CALCULATION 2: JWST EARLY BLACK HOLES
+===========================================================================
+  Published JWST high-z black holes:
+  Name                 z   M_BH (M_sun) Reference                
+  --------------- ------ -------------- -------------------------
+  UHZ1              10.3        4.0e+07 Bogdán+ 2024             
+  GN-z11            10.6        1.6e+06 Maiolino+ 2024           
+  CEERS 1019         8.7        9.0e+06 Larson+ 2023             
+  GHZ2              12.3        1.0e+08 Castellano+ 2024         
+  UNCOVER-z7         7.0        4.0e+07 Goulding+ 2023           
+  GS-z14-0          14.2        5.0e+07 Carniani+ 2024           
+
+  Standard model problem: These BHs are TOO MASSIVE for their age.
+  Eddington-limited accretion cannot produce them fast enough.
+
+  Bhanu's explanation: Edge matter decoupled and aged FIRST.
+  A 300 Myr head start in star formation → black hole formation
+  → this allows exponentially more growth time, easily producing
+  the observed masses. JWST is seeing the INNER SURFACE of
+  Bhanu's black hole shell.
+
+===========================================================================
+CRITICAL PHYSICS ISSUE: THE SHELL THEOREM
+===========================================================================
+
+  PROBLEM: Newton's shell theorem states that a uniform spherical 
+  shell exerts ZERO NET FORCE on anything inside it.
+  
+  If the black hole shell is uniform, it cannot pull inward.
+  This would kill the theory.
+  
+  RESOLUTION (three parts):
+  
+  1. The shell is NOT uniform — there are density variations.
+     The Great Attractor IS a density asymmetry in the shell.
+     Non-uniform shells DO exert net forces.
+  
+  2. The mechanism is NOT Newtonian force but GR GEOMETRY.
+     In Lemaître-Tolman-Bondi (LTB) models, a radial density 
+     gradient changes the local expansion rate compared to the 
+     global rate. An observer inside sees APPARENT acceleration 
+     even with NO net inward force. This is published, 
+     peer-reviewed physics.
+  
+  3. The important thing is the GRADIENT, not the shell.
+     If matter density increases with radius (more BHs at edges),
+     the expansion rate varies with position. An observer at the 
+     center sees accelerating expansion — with zero dark energy.
+     
+  This is the key insight that makes the theory work:
+  It's not the PULL of the shell — it's the GEOMETRY of having
+  more mass at the edges than at the center.
+
+===========================================================================
+WHAT THE THEORY UNIFIES
+===========================================================================
+
+  Current physics has TWO unsolved mysteries:
+    1. Dark matter (27% of universe) — unknown particles?
+    2. Dark energy (68% of universe) — cosmological constant?
+  
+  Bhanu's theory says BOTH are the same thing:
+    - Dark matter = ancient collapsed BHs (PBHs)
+    - Dark energy = geometric effect of BH density gradient (LTB)
+    - SAME physical objects, TWO observed effects
+  
+  This is a unification — one explanation for two mysteries.
+  
+  Additionally:
+    - Explains JWST's unexpectedly massive early BHs
+    - Explains dark flow (Great Attractor = shell density peak)
+    - Explains CMB anomalies (shell non-uniformity)
+    - Provides cyclic mechanism (expansion → shell → collapse → bounce)
+    - Requires NO new physics (BHs + gravity + GR geometry)
+
+===========================================================================
+TESTABLE PREDICTIONS
+===========================================================================
+
+  1. JWST should find INCREASINGLY massive BHs at higher redshift
+     (deeper into the shell), not fewer.
+  
+  2. The distribution of high-z BHs should show directional 
+     preference aligned with the Great Attractor direction.
+  
+  3. Galaxy properties should show a radial gradient: more
+     massive/evolved structures at the largest observable distances.
+  
+  4. The dark energy equation of state w(z) should follow the 
+     LTB profile — NOT a cosmological constant.
+     Specifically: w should be close to -1 nearby but deviate
+     at high z as the density gradient kicks in.
+     DESI 2024 may already be seeing this.
+  
+  5. The BAO scale should show a slight dipole aligned with 
+     the Great Attractor if the shell is non-uniform.
+
+===========================================================================
+HONEST ASSESSMENT — STRENGTHS AND WEAKNESSES
+===========================================================================
+
+  STRENGTHS:
+  ✓ Self-contained: no external mystery forces needed
+  ✓ Unifies dark matter + dark energy in one mechanism
+  ✓ Uses only known physics (BHs, gravity, GR)
+  ✓ Explains JWST's problematic early massive BHs
+  ✓ Makes testable predictions
+  ✓ Maps onto established frameworks (PBH + LTB)
+  ✓ Provides natural cyclic mechanism
+  
+  WEAKNESSES:
+  ✗ "Edge aging first" conflicts with standard Big Bang timing
+    (all matter started at same time; distance ≠ older)
+    PARTIAL RESOLUTION: Different decoupling times for regions
+    with different initial densities is real physics.
+  
+  ✗ LTB models face constraints from CMB isotropy — the density
+    gradient must be very smooth to not violate Planck data.
+  
+  ✗ PBH dark matter is constrained by microlensing surveys,
+    CMB spectral distortions, and gravitational wave backgrounds.
+    Only certain mass windows are allowed.
+  
+  ✗ The required shell mass (~10^54 M_sun in BHs) is very large.
+    Would require most early matter to collapse to BHs — which
+    conflicts with the observed baryon fraction.
+  
+  ✗ The LTB apparent acceleration requires fine-tuning of the 
+    observer's position (we must be near the center of the gradient).
+
+===========================================================================
+EVOLUTION OF THE THEORY
+===========================================================================
+
+  V1: Dimensional Pressure-Release + External Suction (original)
+      → Dark energy as external mysterious field
+  
+  V2: Two-Flow Vacuum Model (refined)
+      → Vacuum expansion + momentum shear layer
+      → Derived w(z) from fluid dynamics
+  
+  V3: Self-Boundary Black Hole Shell (current — THIS VERSION)
+      → No external mystery — universe creates its own boundary
+      → Edge matter ages → BHs → shell → density gradient → apparent DE
+      → Unifies dark matter + dark energy
+      → Maps to PBH + LTB established physics
+
+===========================================================================

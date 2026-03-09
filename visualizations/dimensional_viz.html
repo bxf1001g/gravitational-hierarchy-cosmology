@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dimensional Pressure-Release Cosmology — Interactive Visualization</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0a0a1a;
+            color: white;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            overflow: hidden;
+        }
+        #canvas { display: block; }
+        #ui {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            max-width: 350px;
+        }
+        #title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #ffcc00;
+        }
+        #subtitle {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        .stage-btn {
+            display: block;
+            width: 100%;
+            padding: 10px 16px;
+            margin: 6px 0;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 8px;
+            color: white;
+            font-size: 13px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s;
+        }
+        .stage-btn:hover { background: rgba(255,255,255,0.12); }
+        .stage-btn.active {
+            border-color: #ffcc00;
+            background: rgba(255,204,0,0.1);
+            color: #ffcc00;
+        }
+        .stage-btn .dim { font-weight: bold; font-size: 15px; }
+        .stage-btn .desc { font-size: 11px; color: #999; margin-top: 2px; }
+        .stage-btn.active .desc { color: #cc9900; }
+        #info-panel {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(10,10,30,0.9);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 16px 24px;
+            font-size: 13px;
+            line-height: 1.6;
+            backdrop-filter: blur(10px);
+        }
+        #info-panel h3 { color: #ffcc00; margin-bottom: 6px; font-size: 15px; }
+        #info-panel .physics { color: #4488ff; font-size: 12px; margin-top: 6px; }
+        #controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+        #play-btn {
+            padding: 10px 24px;
+            background: #ffcc00;
+            color: #0a0a1a;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        #play-btn:hover { background: #ffdd44; }
+        #timer {
+            color: #888;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+
+    <div id="ui">
+        <div id="title">Dimensional Emergence</div>
+        <div id="subtitle">Visualizing the pressure-release mechanism from singularity to spacetime</div>
+
+        <button class="stage-btn active" onclick="setStage(0)">
+            <div class="dim">0D — Singularity</div>
+            <div class="desc">Infinite density. Pure potential. No space, no time.</div>
+        </button>
+        <button class="stage-btn" onclick="setStage(1)">
+            <div class="dim">1D — Line</div>
+            <div class="desc">First expansion. Pressure finds one direction. Time begins.</div>
+        </button>
+        <button class="stage-btn" onclick="setStage(2)">
+            <div class="dim">2D — Plane</div>
+            <div class="desc">Width emerges. Universe becomes a surface.</div>
+        </button>
+        <button class="stage-btn" onclick="setStage(3)">
+            <div class="dim">3D — Volume</div>
+            <div class="desc">Depth emerges. Matter becomes possible.</div>
+        </button>
+        <button class="stage-btn" onclick="setStage(4)">
+            <div class="dim">4D — Spacetime</div>
+            <div class="desc">Present state. Time unified with space. Still expanding.</div>
+        </button>
+    </div>
+
+    <div id="controls">
+        <button id="play-btn" onclick="toggleAutoplay()">▶ AUTOPLAY</button>
+        <div id="timer"></div>
+    </div>
+
+    <div id="info-panel">
+        <h3 id="info-title">0D — Singularity</h3>
+        <div id="info-desc">All energy confined to a single point of infinite density. No spatial dimensions exist. This is the state of maximum confinement — the pre-failure state of the cosmic hydraulic system. Everything that will become the universe exists here as pure potential.</div>
+        <div class="physics" id="info-physics">Physics: Matches the initial singularity in standard Big Bang cosmology. In our model, this is NOT a point in space — space itself does not yet exist.</div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        let W, H, cx, cy;
+        let currentStage = 0;
+        let targetStage = 0;
+        let transition = 0;  // 0 = at stage, 0-1 = transitioning
+        let time = 0;
+        let autoplay = false;
+        let autoplayTimer = 0;
+
+        const stageColors = ['#ff4444', '#ff8800', '#ffcc00', '#44ff44', '#4488ff'];
+
+        const stageInfo = [
+            {
+                title: '0D — Singularity',
+                desc: 'All energy confined to a single point of infinite density. No spatial dimensions exist. This is the state of maximum confinement — the pre-failure state of the cosmic hydraulic system. Everything that will become the universe exists here as pure potential.',
+                physics: 'Physics: Matches the initial singularity in standard Big Bang cosmology. In our model, this is NOT a point in space — space itself does not yet exist.'
+            },
+            {
+                title: '1D — Linear Emergence',
+                desc: 'The singularity\'s pressure finds ONE direction. A single spatial degree of freedom opens — the first symmetry breaking. Time begins simultaneously, as temporal ordering requires at least one spatial direction. The universe is a line.',
+                physics: 'Physics: Corresponds to the first decompactification in string gas cosmology (Brandenberger & Vafa 1989). One spatial dimension becomes macroscopic while others remain Planck-scale.'
+            },
+            {
+                title: '2D — Planar Emergence',
+                desc: 'Pressure continues to exceed what one dimension can accommodate. A second spatial degree of freedom opens — width emerges. The universe becomes a surface. Topology becomes non-trivial. Wave phenomena become possible.',
+                physics: 'Physics: 2D physics has unique properties — gravity is logarithmic, not inverse-square. The transition to 2D enables qualitatively new physical phenomena including 2D conformal field theories.'
+            },
+            {
+                title: '3D — Volumetric Emergence',
+                desc: 'The third spatial dimension opens — depth emerges. This is the critical threshold: three spatial dimensions allow inverse-square force laws, stable orbits, complex chemistry, and ultimately matter as we know it. The universe becomes inhabitable.',
+                physics: 'Physics: 3 large spatial dimensions is predicted by string gas cosmology — wound strings can only efficiently annihilate in ≤3D, naturally selecting our dimensionality. This is the Brandenberger-Vafa mechanism.'
+            },
+            {
+                title: '4D — Spacetime (Present)',
+                desc: 'Three spatial dimensions unified with one temporal dimension in the Lorentzian spacetime of general relativity. The universe is STILL EXPANDING — the original pressure has not yet equalized. Dark energy is the residual pressure + external gravitational attraction.',
+                physics: 'Physics: This is our current universe. The expansion is accelerating — consistent with our dual-mechanism model. DESI 2024 hints that dark energy\'s equation of state is evolving, as our theory predicts.'
+            }
+        ];
+
+        function resize() {
+            W = canvas.width = window.innerWidth;
+            H = canvas.height = window.innerHeight;
+            cx = W / 2 + 50;  // Offset right to account for UI panel
+            cy = H / 2;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        function setStage(s) {
+            targetStage = s;
+            document.querySelectorAll('.stage-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === s);
+            });
+            document.getElementById('info-title').textContent = stageInfo[s].title;
+            document.getElementById('info-desc').textContent = stageInfo[s].desc;
+            document.getElementById('info-physics').textContent = stageInfo[s].physics;
+        }
+
+        function toggleAutoplay() {
+            autoplay = !autoplay;
+            document.getElementById('play-btn').textContent = autoplay ? '⏸ PAUSE' : '▶ AUTOPLAY';
+            if (autoplay) {
+                autoplayTimer = 0;
+                setStage(0);
+                currentStage = 0;
+            }
+        }
+
+        // Particle system
+        const particles = [];
+        const MAX_PARTICLES = 200;
+        for (let i = 0; i < MAX_PARTICLES; i++) {
+            particles.push({
+                angle: Math.random() * Math.PI * 2,
+                radius: Math.random() * 200 + 20,
+                speed: (Math.random() - 0.5) * 0.02,
+                size: Math.random() * 2 + 0.5,
+                phase: Math.random() * Math.PI * 2,
+                z: Math.random() * 2 - 1  // -1 to 1 for 3D effect
+            });
+        }
+
+        function drawGlow(x, y, radius, color, alpha) {
+            const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+            gradient.addColorStop(0, color + Math.round(alpha * 255).toString(16).padStart(2, '0'));
+            gradient.addColorStop(1, color + '00');
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function lerp(a, b, t) { return a + (b - a) * t; }
+
+        function draw() {
+            time += 0.016;
+
+            // Smooth transition between stages
+            if (currentStage < targetStage) {
+                currentStage = Math.min(currentStage + 0.012, targetStage);
+            } else if (currentStage > targetStage) {
+                currentStage = Math.max(currentStage - 0.012, targetStage);
+            }
+
+            // Autoplay
+            if (autoplay) {
+                autoplayTimer += 0.016;
+                const stageTime = 4; // seconds per stage
+                const totalStage = Math.floor(autoplayTimer / stageTime) % 5;
+                if (totalStage !== targetStage) {
+                    setStage(totalStage);
+                }
+                document.getElementById('timer').textContent =
+                    `Stage ${totalStage + 1}/5 — ${(stageTime - (autoplayTimer % stageTime)).toFixed(1)}s`;
+            }
+
+            const stage = currentStage;
+
+            // Clear
+            ctx.fillStyle = '#0a0a1a';
+            ctx.fillRect(0, 0, W, H);
+
+            // Background stars
+            ctx.fillStyle = 'rgba(255,255,255,0.15)';
+            for (let i = 0; i < 100; i++) {
+                const sx = (Math.sin(i * 127.1 + time * 0.01) * 0.5 + 0.5) * W;
+                const sy = (Math.cos(i * 311.7 + time * 0.008) * 0.5 + 0.5) * H;
+                ctx.fillRect(sx, sy, 1, 1);
+            }
+
+            const color = stageColors[Math.round(stage)];
+            const maxR = Math.min(W, H) * 0.35;
+
+            // === STAGE 0: Singularity (point with pulsating glow) ===
+            if (stage < 1) {
+                const s = stage; // 0 to 1
+                const pulseR = 5 + Math.sin(time * 3) * 2;
+                const glowR = lerp(80, 30, s);
+
+                drawGlow(cx, cy, glowR, '#ff4444', 0.3 + Math.sin(time * 2) * 0.1);
+                drawGlow(cx, cy, glowR * 0.5, '#ff8800', 0.4);
+
+                ctx.fillStyle = 'white';
+                ctx.beginPath();
+                ctx.arc(cx, cy, pulseR * (1 - s * 0.5), 0, Math.PI * 2);
+                ctx.fill();
+
+                // Pressure arrows (inward)
+                if (s < 0.5) {
+                    const arrowAlpha = 1 - s * 2;
+                    ctx.strokeStyle = `rgba(255,68,68,${arrowAlpha * 0.6})`;
+                    ctx.lineWidth = 2;
+                    for (let i = 0; i < 12; i++) {
+                        const a = (Math.PI * 2 * i / 12) + time * 0.2;
+                        const r1 = 150 - Math.sin(time * 2 + i) * 20;
+                        const r2 = 40;
+                        ctx.beginPath();
+                        ctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+                        ctx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
+                        ctx.stroke();
+                        // Arrowhead
+                        const ax = cx + Math.cos(a) * (r2 + 10);
+                        const ay = cy + Math.sin(a) * (r2 + 10);
+                        ctx.beginPath();
+                        ctx.arc(ax, ay, 3, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(255,68,68,${arrowAlpha * 0.6})`;
+                        ctx.fill();
+                    }
+                }
+            }
+
+            // === STAGE 1: Line (1D expansion) ===
+            if (stage >= 0.5 && stage < 2) {
+                const s = Math.max(0, Math.min(1, stage - 0.5) / 0.5);
+                const lineLen = lerp(5, maxR, Math.min(s, 1));
+
+                // Glow along line
+                for (let w = 20; w > 0; w -= 2) {
+                    ctx.strokeStyle = `rgba(255,136,0,${0.02 + (1 - w/20) * 0.1})`;
+                    ctx.lineWidth = w * s;
+                    ctx.beginPath();
+                    ctx.moveTo(cx - lineLen, cy);
+                    ctx.lineTo(cx + lineLen, cy);
+                    ctx.stroke();
+                }
+
+                // Main line
+                ctx.strokeStyle = `rgba(255,255,255,${s})`;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(cx - lineLen, cy);
+                ctx.lineTo(cx + lineLen, cy);
+                ctx.stroke();
+
+                // Expansion arrows at ends
+                if (s > 0.3) {
+                    const arrowA = Math.min(1, (s - 0.3) / 0.7);
+                    ctx.strokeStyle = `rgba(255,136,0,${arrowA * 0.8})`;
+                    ctx.lineWidth = 3;
+                    // Right arrow
+                    const tipR = lineLen + 20 + Math.sin(time * 2) * 10;
+                    ctx.beginPath();
+                    ctx.moveTo(cx + lineLen - 5, cy);
+                    ctx.lineTo(cx + tipR, cy);
+                    ctx.stroke();
+                    // Left arrow
+                    ctx.beginPath();
+                    ctx.moveTo(cx - lineLen + 5, cy);
+                    ctx.lineTo(cx - tipR, cy);
+                    ctx.stroke();
+                }
+
+                // Direction label
+                if (s > 0.5) {
+                    ctx.fillStyle = `rgba(255,136,0,${(s - 0.5) * 2})`;
+                    ctx.font = '12px monospace';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('← PRESSURE → (1 direction)', cx, cy + 40);
+                }
+            }
+
+            // === STAGE 2: Plane (2D expansion) ===
+            if (stage >= 1.5 && stage < 3) {
+                const s = Math.max(0, Math.min(1, (stage - 1.5) / 0.5));
+                const planeW = lerp(2, maxR, s);
+                const planeH = lerp(2, maxR * 0.7, s);
+
+                // Glow
+                drawGlow(cx, cy, Math.max(planeW, planeH) * 1.2, '#ffcc00', 0.1 * s);
+
+                // Grid lines
+                const gridN = 8;
+                ctx.strokeStyle = `rgba(255,204,0,${s * 0.3})`;
+                ctx.lineWidth = 0.5;
+                for (let i = -gridN; i <= gridN; i++) {
+                    const x = cx + (i / gridN) * planeW;
+                    ctx.beginPath();
+                    ctx.moveTo(x, cy - planeH);
+                    ctx.lineTo(x, cy + planeH);
+                    ctx.stroke();
+
+                    const y = cy + (i / gridN) * planeH;
+                    ctx.beginPath();
+                    ctx.moveTo(cx - planeW, y);
+                    ctx.lineTo(cx + planeW, y);
+                    ctx.stroke();
+                }
+
+                // Border
+                ctx.strokeStyle = `rgba(255,255,255,${s * 0.8})`;
+                ctx.lineWidth = 2;
+                ctx.strokeRect(cx - planeW, cy - planeH, planeW * 2, planeH * 2);
+
+                // Expansion arrows (4 directions)
+                if (s > 0.3) {
+                    const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+                    dirs.forEach(([dx, dy]) => {
+                        const base = dx !== 0 ? planeW : planeH;
+                        const tip = base + 25 + Math.sin(time * 2) * 10;
+                        ctx.strokeStyle = `rgba(255,204,0,${(s - 0.3) / 0.7 * 0.7})`;
+                        ctx.lineWidth = 3;
+                        ctx.beginPath();
+                        ctx.moveTo(cx + dx * base, cy + dy * base);
+                        ctx.lineTo(cx + dx * tip, cy + dy * tip);
+                        ctx.stroke();
+                    });
+                }
+
+                // Label
+                if (s > 0.5) {
+                    ctx.fillStyle = `rgba(255,204,0,${(s-0.5)*2})`;
+                    ctx.font = '12px monospace';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('PRESSURE → 2 directions (length + width)', cx, cy + planeH + 50);
+                }
+            }
+
+            // === STAGE 3: Volume (3D wireframe cube) ===
+            if (stage >= 2.5 && stage < 4) {
+                const s = Math.max(0, Math.min(1, (stage - 2.5) / 0.5));
+                const size = lerp(5, maxR * 0.6, s);
+
+                // Rotating cube
+                const rot = time * 0.3;
+                const cos = Math.cos(rot), sin = Math.sin(rot);
+                const cosY = Math.cos(rot * 0.7), sinY = Math.sin(rot * 0.7);
+
+                const verts = [];
+                for (let x = -1; x <= 1; x += 2)
+                    for (let y = -1; y <= 1; y += 2)
+                        for (let z = -1; z <= 1; z += 2) {
+                            // Rotate Y
+                            let rx = x * cosY - z * sinY;
+                            let rz = x * sinY + z * cosY;
+                            // Rotate X
+                            let ry = y * cos - rz * sin;
+                            rz = y * sin + rz * cos;
+                            // Project
+                            const scale = 300 / (300 + rz * size * 0.5);
+                            verts.push({
+                                x: cx + rx * size * scale,
+                                y: cy + ry * size * scale,
+                                z: rz,
+                                scale: scale
+                            });
+                        }
+
+                // Draw edges
+                const edges = [[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]];
+                edges.forEach(([a, b]) => {
+                    const alpha = ((verts[a].z + verts[b].z) / 2 + 1) / 2 * 0.5 + 0.3;
+                    ctx.strokeStyle = `rgba(68,255,68,${s * alpha})`;
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(verts[a].x, verts[a].y);
+                    ctx.lineTo(verts[b].x, verts[b].y);
+                    ctx.stroke();
+                });
+
+                // Vertices
+                verts.forEach(v => {
+                    const alpha = (v.z + 1) / 2 * 0.5 + 0.3;
+                    ctx.fillStyle = `rgba(255,255,255,${s * alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(v.x, v.y, 3 * v.scale, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // Glow
+                drawGlow(cx, cy, size * 1.5, '#44ff44', 0.08 * s);
+
+                // Particles (matter forming)
+                particles.forEach((p, i) => {
+                    if (i > MAX_PARTICLES * s) return;
+                    const pa = p.angle + time * p.speed;
+                    const pr = p.radius * s;
+                    const px = cx + Math.cos(pa) * pr * Math.cos(p.phase + time * 0.1);
+                    const py = cy + Math.sin(pa) * pr;
+                    ctx.fillStyle = `rgba(255,255,255,${s * 0.3})`;
+                    ctx.fillRect(px, py, p.size, p.size);
+                });
+
+                // Label
+                if (s > 0.5) {
+                    ctx.fillStyle = `rgba(68,255,68,${(s-0.5)*2})`;
+                    ctx.font = '12px monospace';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('PRESSURE → 3 directions (length + width + depth) — MATTER POSSIBLE', cx, cy + size + 80);
+                }
+            }
+
+            // === STAGE 4: Spacetime (4D — expanding universe with time flow) ===
+            if (stage >= 3.5) {
+                const s = Math.max(0, Math.min(1, (stage - 3.5) / 0.5));
+
+                // Expanding rings (spacetime fabric)
+                for (let r = 0; r < 6; r++) {
+                    const ringR = (r * 50 + time * 30) % (maxR * 1.3);
+                    const alpha = (1 - ringR / (maxR * 1.3)) * 0.3 * s;
+                    ctx.strokeStyle = `rgba(68,136,255,${alpha})`;
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+
+                // Galaxies / particles expanding outward
+                particles.forEach((p, i) => {
+                    if (i > MAX_PARTICLES * s) return;
+                    const expandFactor = 1 + time * 0.05; // Continuous expansion
+                    const pa = p.angle + time * p.speed * 0.3;
+                    const pr = p.radius * s * expandFactor * 0.8;
+                    if (pr > maxR * 1.3) return; // Beyond visible area
+
+                    const px = cx + Math.cos(pa) * pr;
+                    const py = cy + Math.sin(pa) * pr;
+
+                    // Galaxies glow more at distance (expansion acceleration)
+                    const brightness = 0.3 + (pr / maxR) * 0.4;
+                    ctx.fillStyle = `rgba(200,220,255,${s * brightness})`;
+                    const starSize = p.size * (1 + pr / maxR * 0.5);
+                    ctx.beginPath();
+                    ctx.arc(px, py, starSize, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // Central glow (residual pressure)
+                drawGlow(cx, cy, 60 * s, '#ff4400', 0.2 * s);
+                drawGlow(cx, cy, maxR * 1.3 * s, '#4488ff', 0.05 * s);
+
+                // Expansion arrows (outward — showing both forces)
+                if (s > 0.3) {
+                    for (let i = 0; i < 8; i++) {
+                        const a = Math.PI * 2 * i / 8 + time * 0.1;
+                        const innerR = maxR * 0.8;
+                        const outerR = maxR * 1.1 + Math.sin(time * 1.5 + i) * 15;
+                        ctx.strokeStyle = `rgba(68,136,255,${(s - 0.3) / 0.7 * 0.5})`;
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.moveTo(cx + Math.cos(a) * innerR, cy + Math.sin(a) * innerR);
+                        ctx.lineTo(cx + Math.cos(a) * outerR, cy + Math.sin(a) * outerR);
+                        ctx.stroke();
+                    }
+                }
+
+                // Time arrow
+                if (s > 0.5) {
+                    const ta = (s - 0.5) * 2;
+                    ctx.strokeStyle = `rgba(255,102,255,${ta * 0.7})`;
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.moveTo(cx, cy + 30);
+                    ctx.lineTo(cx, cy - 80);
+                    ctx.stroke();
+                    // Arrowhead
+                    ctx.beginPath();
+                    ctx.moveTo(cx - 8, cy - 70);
+                    ctx.lineTo(cx, cy - 85);
+                    ctx.lineTo(cx + 8, cy - 70);
+                    ctx.strokeStyle = `rgba(255,102,255,${ta * 0.7})`;
+                    ctx.stroke();
+                    ctx.fillStyle = `rgba(255,102,255,${ta})`;
+                    ctx.font = 'bold 14px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('TIME', cx, cy - 95);
+                }
+
+                // Labels
+                if (s > 0.5) {
+                    ctx.fillStyle = `rgba(68,136,255,${(s-0.5)*2})`;
+                    ctx.font = '12px monospace';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('4D SPACETIME — STILL EXPANDING — DARK ENERGY = RESIDUAL PRESSURE + EXTERNAL PULL', cx, cy + maxR + 40);
+                }
+
+                // "Dark Energy" labels
+                if (s > 0.7) {
+                    const da = (s - 0.7) / 0.3;
+                    ctx.fillStyle = `rgba(255,100,100,${da * 0.6})`;
+                    ctx.font = 'bold 11px sans-serif';
+                    ctx.fillText('Internal: Dimensional Pressure ↗', cx - 120, cy + 50);
+                    ctx.fillStyle = `rgba(68,136,255,${da * 0.6})`;
+                    ctx.fillText('External: Gravitational Suction ↗', cx + 120, cy + 50);
+                }
+            }
+
+            requestAnimationFrame(draw);
+        }
+
+        draw();
+    </script>
+</body>
+</html>

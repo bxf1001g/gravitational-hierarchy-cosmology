@@ -1,0 +1,31 @@
+============================================================
+EXPANSION ANISOTROPY ANALYSIS
+Dimensional Pressure-Release Cosmology
+============================================================
+
+SIMULATION PARAMETERS:
+  Sky directions: 200
+  Injected dipole: 1.5%
+  Dipole direction: l=270, b=30
+  Noise: sigma_H0 = 1.5 km/s/Mpc
+
+FIT RESULTS:
+  Monopole: H0 = 69.94 km/s/Mpc
+  Dipole:   dH0 = 0.67 km/s/Mpc
+  Amplitude: 0.96%
+
+SIGNIFICANCE:
+  Detection: 5.0 sigma
+  P-value: 0.0001
+  Verdict: STRONG detection (>3 sigma)
+
+HEMISPHERE COMPARISON:
+  Toward dipole: 70.28 +/- 0.14
+  Away from:     69.58 +/- 0.13
+  Difference:    0.70 +/- 0.20 (3.6 sigma)
+
+PUBLISHED CONSTRAINTS:
+  Migkas+ 2020 (clusters): 9.0 +/- 3.0%
+  Colin+ 2019 (SNe Ia): 2.3 +/- 1.0%
+  Sorrenti+ 2023 (P+ hemi): 0.8 +/- 0.5%
+  Our model prediction: 1.5 +/- 0.5%

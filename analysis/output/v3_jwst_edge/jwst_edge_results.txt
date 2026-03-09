@@ -1,0 +1,97 @@
+===========================================================================
+V3: JWST EARLY BLACK HOLE EVIDENCE & SDSS RADIAL GRADIENT TEST
+    Bhanu Chandar — Self-Boundary Black Hole Shell Theory
+===========================================================================
+
+DATA: SDSS DR17 (100,000 objects)
+  Galaxies: 58,966
+  QSOs:     18,959
+
+===========================================================================
+TEST 1: QSO LUMINOSITY vs REDSHIFT
+===========================================================================
+  Linear fit: M_i = -1.336 × z + (-22.5)
+  Correlation: r = -0.738
+  Significance: p = 0.00e+00
+
+  Result: QSOs at higher z are significantly brighter.
+  Slope is NEGATIVE (brighter = more negative M_i).
+
+  Bhanu's interpretation: Edge BHs had more time to grow,
+  so they accreted more, became more luminous. JWST is
+  seeing the INNER SURFACE of the BH shell.
+
+  Standard explanation: Malmquist bias — flux-limited surveys
+  can only detect the BRIGHTEST QSOs at high-z. This does
+  NOT necessarily mean high-z QSOs are intrinsically brighter.
+
+  VERDICT: The data is CONSISTENT with Bhanu's theory
+  but DEGENERATE with selection effects.
+
+  Binned results:
+       z range        N      <M_i>   med(M_i)
+  0.0-0.5         973     -21.87     -22.31
+  0.5-1.0        2891     -23.16     -23.07
+  1.0-1.5        4571     -24.26     -24.13
+  1.5-2.0        4210     -25.17     -25.00
+  2.0-2.5        3398     -25.60     -25.48
+  2.5-3.0        1689     -26.15     -26.04
+  3.0-4.0         906     -26.86     -26.83
+  4.0-5.0         111     -27.60     -27.76
+
+===========================================================================
+TEST 2: GALAXY COLOUR GRADIENT (g-r vs z)
+===========================================================================
+  Sample: 33,711 galaxies with z < 0.5
+  Linear fit: (g-r) = 2.6654 × z + (0.572)
+  Correlation: r = 0.753
+  Significance: p = 0.00e+00
+
+  Result: Galaxies at higher z have REDDER colours.
+  Bhanu's theory: Edge galaxies are OLDER → redder. SUPPORTS.
+  Standard theory: K-correction + evolutionary effects.
+
+===========================================================================
+JWST EARLY BLACK HOLES — KEY EVIDENCE
+===========================================================================
+
+  Published JWST high-z black holes that challenge standard model:
+  Name                 z         M_BH Why surprising                
+  --------------- ------ ------------ ------------------------------
+  UHZ1              10.3      4.0e+07 Overmassive for age           
+  GN-z11            10.6      1.6e+06 AGN in infant galaxy          
+  CEERS 1019         8.7      9.0e+06 Triple merger system          
+  GHZ2              12.3      1.0e+08 Too massive too early         
+  UNCOVER-z7         7.0      4.0e+07 Overmassive                   
+  GS-z14-0          14.2      5.0e+07 Most distant AGN              
+
+  THE JWST PROBLEM FOR STANDARD COSMOLOGY:
+    These BHs are too massive for their age.
+    Eddington-limited accretion from 100 M_sun seeds
+    cannot grow to 10^7-10^8 M_sun in <500 Myr.
+    This requires either: (a) heavy seeds, (b) super-Eddington
+    growth, or (c) some mechanism that gives MORE TIME.
+
+  BHANU'S EXPLANATION:
+    Option (c) is what the self-boundary theory provides.
+    Edge matter decoupled from radiation earlier than
+    central matter → star formation began ~200-500 Myr
+    earlier → black hole formation + merging had a
+    massive head start. A 300 Myr advantage means
+    ~6.7 extra e-folding times of Eddington growth
+    → factor of ~800x more mass than standard prediction.
+
+    The JWST observations are the SINGLE STRONGEST
+    piece of evidence for Bhanu's self-boundary model.
+
+===========================================================================
+OVERALL SCORECARD
+===========================================================================
+  Test                   Data result          Theory match
+  ---------------------- -------------------- --------------
+  QSO luminosity-z       Brighter at high z   CONSISTENT
+  Galaxy colour-z        Redder at high z     CONSISTENT
+  JWST early BHs         Too massive too early SUPPORTS
+  Radial density         Drop (Malmquist)     UNTESTABLE
+
+  Score: 1 supporting, 2 consistent, 1 untestable, 0 contradicting

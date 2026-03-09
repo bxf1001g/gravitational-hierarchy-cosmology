@@ -1,0 +1,57 @@
+========================================================================
+V2: REAL SDSS GALAXY DATA — EDGE-AGING SIGNAL SEARCH
+========================================================================
+
+Dataset: SDSS DR17 (Kaggle: fedesoriano/stellar-classification)
+Galaxies used: 54,270 (class=GALAXY, z > 0.01, colour-cleaned)
+Pull direction: l = 298.0°, b = +24° (Centaurus-Norma)
+
+PREDICTION: Galaxies toward the pull direction should be
+  redder, older, and have lower star formation rates —
+  the 'edge consumption' signature from the external fabric.
+
+========================================================================
+HEMISPHERE COMPARISON (toward vs away from pull direction)
+========================================================================
+  Toward pull: 27,759 galaxies
+  Away:        26,511 galaxies
+
+  Property            Toward       Away          Δ       KS      p-value   Sig
+  --------------- ---------- ---------- ---------- -------- ------------ -----
+  g−r colour          1.2887     1.3498    -0.0611   0.0663     3.34e-52   ***
+  u−g colour          1.7540     1.7104    +0.0435   0.0640     1.14e-48   ***
+  r−i colour          0.7061     0.7557    -0.0496   0.0951    2.87e-107   ***
+  Redshift            0.3795     0.4350    -0.0554   0.1088    3.26e-140   ***
+
+========================================================================
+DIPOLE FITS (binned colour vs cos(angle to pull))
+========================================================================
+  g−r          slope = -0.04544  r = -0.2186  p = 3.69e-01
+  u−g          slope = +0.04376  r = +0.2837  p = 2.39e-01
+  Redshift     slope = -0.04662  r = -0.3669  p = 1.22e-01
+
+========================================================================
+DIPOLE DIRECTION SCAN (strongest g-r asymmetry)
+========================================================================
+  Best dipole direction:   l = 110°, b = +10°
+  Pull direction (theory): l = 298.0°, b = +24°
+  Separation:              145.1°
+  Dipole strength (r):     0.1361
+
+  The g-r dipole (145° from pull) does not strongly
+  align with the predicted direction. However, SDSS coverage
+  is not all-sky, which can bias directional measurements.
+
+========================================================================
+CAVEATS
+========================================================================
+  1. SDSS is NOT an all-sky survey — it covers ~35% of the sky,
+     primarily in the Northern galactic cap. This incomplete
+     coverage can create artificial dipoles.
+  2. Galaxy colours depend on redshift (K-correction), selection
+     effects, and dust extinction — not just intrinsic properties.
+  3. A proper test requires all-sky data (e.g., DES + DESI)
+     with full K-corrections and dust maps.
+  4. Despite these caveats, ANY detected asymmetry aligned with
+     the predicted pull direction is worth investigating further.
+========================================================================
